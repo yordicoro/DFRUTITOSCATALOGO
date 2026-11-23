@@ -402,22 +402,32 @@
 }
 .carousel-card-badge{
   position:absolute;
-  top:10px;
-  left:10px;
+  top:11px;
+  left:11px;
   z-index:2;
-  padding:5px 8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:26px;
+  padding:6px 10px;
+  border:1px solid rgba(251,245,233,.78);
   border-radius:999px;
   background:var(--green-deep);
   color:var(--cream);
   font-family:'Work Sans',sans-serif;
   font-size:.62rem;
   font-weight:700;
-  letter-spacing:.04em;
+  letter-spacing:.055em;
   line-height:1;
   text-transform:uppercase;
-  box-shadow:0 1px 4px rgba(18,60,44,.12);
+  white-space:nowrap;
+  box-shadow:0 2px 7px rgba(18,60,44,.22);
 }
-.carousel-card-badge.is-new{background:#DB7B2B;}
+.carousel-card-badge.is-new{
+  background:var(--orange);
+  color:var(--ink);
+  border-color:rgba(251,245,233,.82);
+}
 .carousel-card-info{
   padding:10px 12px 12px;
 }
@@ -593,16 +603,31 @@ footer{opacity:1;}
 .preview-slide.image-pending img{opacity:0;}
 .image-loading-status{
   position:absolute; inset:0; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; gap:12px; pointer-events:none;
-  background:var(--cream); color:var(--green-deep); font-size:.9rem;
+  align-items:center; justify-content:center; gap:10px; pointer-events:none;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(240,161,92,.18) 0%, rgba(240,161,92,0) 42%),
+    linear-gradient(145deg,var(--cream),var(--paper));
+  color:var(--green-deep); font-size:.92rem; font-weight:600; letter-spacing:.02em;
 }
 .image-loading-status[hidden]{display:none;}
 .image-loading-status::before{
-  content:''; width:26px; height:26px; border:3px solid #D4CDBB;
-  border-top-color:var(--green); border-radius:50%; animation:image-loading-spin .8s linear infinite;
+  content:''; width:42px; height:42px; border:3px solid rgba(18,60,44,.14);
+  border-top-color:var(--orange); border-right-color:var(--green-deep); border-radius:50%;
+  box-shadow:0 4px 12px rgba(42,33,24,.08); animation:image-loading-spin .95s linear infinite;
+}
+.image-loading-status::after{
+  content:''; position:absolute; top:calc(50% - 14px); left:50%;
+  width:7px; height:7px; border-radius:50%; background:var(--orange);
+  transform:translate(-50%,-50%); animation:image-loading-pulse 1.15s ease-in-out infinite;
 }
 @keyframes image-loading-spin{to{transform:rotate(360deg);}}
-@media(prefers-reduced-motion:reduce){.image-loading-status::before{animation:none;}}
+@keyframes image-loading-pulse{
+  50%{opacity:.45;transform:translate(-50%,-50%) scale(.72);}
+}
+@media(prefers-reduced-motion:reduce){
+  .image-loading-status::before,
+  .image-loading-status::after{animation:none;}
+}
 
 /* Campaña temporal de octubre de 2026; el tema habitual queda como base. */
 body.octubre-morado{
