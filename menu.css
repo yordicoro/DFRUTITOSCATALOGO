@@ -500,7 +500,8 @@
 /* Shared product preview: the menu remains a compact text list. */
 .item-info{min-width:0;}
 .item-desc{color:#6E614E; font-size:.85rem; line-height:1.45;}
-.item-price{color:var(--green-deep);}
+/* .item-price{color:var(--green-deep);} */
+.item-price{color:var(--orange);}
 .item-price::before{color:#6E614E;}
 .item-preview{cursor:pointer; min-height:48px; border-radius:6px; transition:background .15s ease;}
 .item-preview .item-name{line-height:1.5;}
