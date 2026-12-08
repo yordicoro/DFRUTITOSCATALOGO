@@ -167,3 +167,240 @@ body.theme-navidad :where(button, a, [tabindex]):focus-visible { outline-color: 
 @media (max-width: 380px) {
   body.theme-navidad .seasonal-ribbon { font-size: .61rem; letter-spacing: 1px; }
 }
+
+/* Navidad moderna: detalles de temporada, con la marca y el menu como protagonistas. */
+body.theme-navidad {
+  --green-deep: #123d2d;
+  --green: #1d6245;
+  --holiday-red: #a43e43;
+  --holiday-gold: #d6b66f;
+  --cream: #f5f1e7;
+  --cream-2: #ebe5d7;
+  --paper: #fffdf8;
+  --ink: #29291f;
+  background:
+    radial-gradient(ellipse at 12% 16%, rgba(214,182,111,.10), transparent 30rem),
+    var(--cream);
+}
+
+body.theme-navidad .seasonal-ribbon {
+  position: relative;
+  overflow: hidden;
+  gap: 8px 18px;
+  padding: 10px 16px;
+  background: linear-gradient(100deg, #102f24, #174b35 58%, #102f24);
+  border-bottom: 1px solid rgba(214,182,111,.78);
+  color: #fffaf0;
+  letter-spacing: 1.15px;
+  box-shadow: 0 3px 14px rgba(16,47,36,.14);
+}
+body.theme-navidad .seasonal-ribbon::before,
+body.theme-navidad .seasonal-ribbon::after {
+  content: "✦";
+  color: var(--holiday-gold);
+  font-size: .72rem;
+}
+body.theme-navidad .seasonal-ribbon span + span::before {
+  content: "·";
+  color: var(--holiday-gold);
+}
+
+body.theme-navidad .hero {
+  padding: 24px 18px 46px;
+  background:
+    radial-gradient(ellipse at 50% -5%, rgba(54,119,80,.62), transparent 48%),
+    radial-gradient(ellipse at 7% 14%, rgba(214,182,111,.15), transparent 27%),
+    radial-gradient(ellipse at 93% 18%, rgba(164,62,67,.18), transparent 24%),
+    linear-gradient(145deg, #102f24 4%, #174b35 57%, #103226 100%);
+}
+body.theme-navidad .hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--holiday-gold) 20%, #f0dfb3 50%, var(--holiday-gold) 80%, transparent);
+  opacity: .9;
+}
+body.theme-navidad .hero::after {
+  height: 24px;
+  background: var(--cream);
+}
+body.theme-navidad .hero img {
+  width: min(154px, 38vw);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 8px;
+  border: 1px solid rgba(214,182,111,.88);
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(0,0,0,.22), 0 0 0 5px rgba(255,253,248,.06);
+  margin-bottom: 10px;
+}
+body.theme-navidad .hero h1 {
+  color: #fffdf8;
+  font-size: clamp(1.85rem, 5vw, 2.6rem);
+  letter-spacing: .01em;
+  text-shadow: 0 2px 16px rgba(0,0,0,.18);
+}
+body.theme-navidad .hero p.tag {
+  color: #ead6a4;
+  font-size: clamp(1.65rem, 4.5vw, 2.15rem);
+}
+body.theme-navidad .hero p.hours { margin-top: 12px; }
+body.theme-navidad .seasonal-label {
+  position: relative;
+  margin: 14px 0 0;
+  padding: 8px 15px;
+  border: 1px solid rgba(214,182,111,.58);
+  border-radius: 999px;
+  background: rgba(9,34,25,.35);
+  color: #fff4d7;
+  font-size: .69rem;
+  letter-spacing: 1.25px;
+}
+
+body.theme-navidad .topbar {
+  background: rgba(255,253,248,.96);
+  border-bottom: 1px solid rgba(18,61,45,.10);
+  box-shadow: 0 5px 18px rgba(31,46,34,.08);
+  backdrop-filter: blur(12px);
+}
+body.theme-navidad .topbar .brand span { letter-spacing: .01em; }
+body.theme-navidad .topbar .brand .highlights-launcher {
+  padding: 2px;
+  border: 1px solid rgba(214,182,111,.72);
+  background: linear-gradient(145deg, var(--holiday-gold), var(--green-deep) 54%, var(--holiday-red));
+  box-shadow: 0 3px 10px rgba(18,61,45,.13);
+}
+body.theme-navidad .hamburger {
+  border: 1px solid rgba(18,61,45,.10);
+  border-radius: 13px;
+  background: #f1ecdf;
+}
+body.theme-navidad .menu-drawer { box-shadow: -12px 0 34px rgba(12,39,27,.24); }
+
+body.theme-navidad .carousel-section {
+  max-width: 760px;
+  padding: 22px 18px 8px;
+}
+body.theme-navidad .carousel-section h2 {
+  margin-bottom: 2px;
+  color: var(--green-deep);
+  font-size: clamp(1.2rem, 3vw, 1.48rem);
+}
+body.theme-navidad .carousel-section h2::before {
+  content: "✦";
+  color: var(--holiday-gold);
+  font-size: 1rem;
+}
+body.theme-navidad .carousel-track { padding-top: 26px; }
+body.theme-navidad .carousel-card {
+  border: 1px solid rgba(18,61,45,.08);
+  box-shadow: 0 8px 24px rgba(39,42,31,.09);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+@media (hover:hover) {
+  body.theme-navidad .carousel-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(39,42,31,.15);
+  }
+}
+body.theme-navidad .carousel-card-badge {
+  letter-spacing: .04em;
+  box-shadow: 0 3px 10px rgba(12,39,27,.14);
+}
+
+body.theme-navidad main {
+  max-width: 760px;
+  padding: 8px 18px 0;
+}
+body.theme-navidad section.category {
+  margin-top: 16px;
+  padding: 21px 20px 11px;
+  border: 1px solid rgba(177,149,86,.20);
+  border-radius: 18px;
+  background: rgba(255,253,248,.93);
+  box-shadow: 0 7px 24px rgba(48,46,34,.055);
+  scroll-margin-top: calc(78px + env(safe-area-inset-top));
+}
+body.theme-navidad section.category h2 {
+  gap: 9px;
+  color: var(--green-deep);
+  font-size: clamp(1.22rem, 3.5vw, 1.42rem);
+}
+body.theme-navidad section.category h2::before {
+  content: "✦";
+  color: var(--holiday-red);
+  font-size: .78rem;
+}
+body.theme-navidad section.category .divider {
+  height: 1px;
+  margin: 8px 0 12px;
+  background: linear-gradient(90deg, var(--holiday-gold), rgba(214,182,111,.32) 45%, transparent 100%);
+}
+body.theme-navidad .item {
+  padding: 12px 2px;
+  border-bottom-color: rgba(117,105,77,.20);
+}
+body.theme-navidad .item-name { color: #282a22; }
+body.theme-navidad .item-desc { color: #706b5d; }
+body.theme-navidad .item-price,
+body.theme-navidad .item-price::before,
+body.theme-navidad .carousel-card-price,
+body.theme-navidad .carousel-card-price::before { color: #9b3b40; }
+body.theme-navidad .item-price { font-size: 1.02rem; }
+body.theme-navidad .item-preview { border-radius: 8px; }
+body.theme-navidad .item-preview:active,
+body.theme-navidad .item-preview:focus-visible { background: #f3eee2; }
+
+body.theme-navidad footer {
+  margin-top: 48px;
+  padding: 34px 20px max(32px, env(safe-area-inset-bottom));
+  background: linear-gradient(150deg, #102f24, #174633 65%, #103226);
+  color: #fffaf0;
+  opacity: 1;
+}
+body.theme-navidad footer .fline {
+  width: 48px;
+  background: var(--holiday-gold);
+}
+body.theme-navidad .footer-intro { color: #fff8e8; }
+body.theme-navidad .store-card {
+  border: 1px solid rgba(214,182,111,.25);
+  border-radius: 14px;
+}
+body.theme-navidad .social-links a { border-radius: 999px; }
+
+body.theme-navidad .product-sheet,
+body.theme-navidad .highlights-dialog { background: var(--paper); }
+body.theme-navidad .product-sheet::backdrop,
+body.theme-navidad .highlights-dialog::backdrop { background: rgba(12,37,27,.66); }
+body.theme-navidad .sheet-close,
+body.theme-navidad .preview-heading h2,
+body.theme-navidad .preview-price,
+body.theme-navidad .preview-category,
+body.theme-navidad .highlights-header h2 { color: var(--green-deep); }
+body.theme-navidad .preview-dots button[aria-pressed="true"]::after { background: var(--holiday-red); }
+body.theme-navidad :where(button, a, [tabindex]):focus-visible {
+  outline: 3px solid var(--holiday-gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  body.theme-navidad .hero { padding: 20px 16px 42px; }
+  body.theme-navidad .hero img { width: min(136px, 40vw); border-radius: 24px; }
+  body.theme-navidad main { padding-right: 13px; padding-left: 13px; }
+  body.theme-navidad section.category { padding: 18px 15px 9px; border-radius: 16px; }
+  body.theme-navidad .carousel-section { padding-right: 14px; padding-left: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-navidad *, body.theme-navidad *::before, body.theme-navidad *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
