@@ -1,0 +1,169 @@
+/* Tema navideno para la pagina independiente de Estacion Frutal. */
+body.theme-navidad {
+  --green-deep: #123C2C;
+  --green: #1B5E3F;
+  --orange: #C8752A;
+  --orange-light: #E7BD73;
+  --cream: #F9F5EA;
+  --cream-2: #EEE9DB;
+  --ink: #29261F;
+  --paper: #FFFDF8;
+  --holiday-red: #8B3A3A;
+  --holiday-gold: #D9BC78;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+body.theme-navidad .seasonal-ribbon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 9px 16px;
+  background: #102F25;
+  color: #F8F1DF;
+  text-align: center;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(217,188,120,.68);
+}
+body.theme-navidad .seasonal-ribbon span + span::before {
+  content: "\2726";
+  margin-right: 14px;
+  color: var(--holiday-gold);
+}
+
+body.theme-navidad .hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(217,188,120,.17), transparent 25%),
+    radial-gradient(ellipse at 92% 12%, rgba(139,58,58,.2), transparent 23%),
+    radial-gradient(circle at 50% -15%, #2A6849 0%, #174A35 48%, #103326 100%);
+}
+body.theme-navidad .hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 8px;
+  opacity: .9;
+  background: repeating-linear-gradient(90deg,
+    transparent 0 8%, rgba(231,189,115,.86) 8% 8.25%,
+    transparent 8.25% 12%, rgba(139,58,58,.8) 12% 12.25%, transparent 12.25% 16%);
+  pointer-events: none;
+}
+body.theme-navidad .hero > * { position: relative; z-index: 1; }
+body.theme-navidad .hero img {
+  border-color: var(--holiday-gold);
+  box-shadow: 0 7px 22px rgba(0,0,0,.28), 0 0 0 5px rgba(255,253,248,.07);
+}
+body.theme-navidad .hero p.tag { color: #F0D99F; }
+body.theme-navidad .hero p.hours { color: rgba(249,245,234,.88); }
+body.theme-navidad .seasonal-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 11px 0 1px;
+  padding: 6px 13px;
+  border: 1px solid rgba(217,188,120,.62);
+  border-radius: 999px;
+  background: rgba(9,37,27,.3);
+  color: #F7E8BE;
+  font-size: .67rem;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+body.theme-navidad .seasonal-label::before,
+body.theme-navidad .seasonal-label::after {
+  content: "\2726";
+  color: var(--holiday-gold);
+  font-size: .82rem;
+}
+
+body.theme-navidad .topbar {
+  border-bottom: 1px solid rgba(18,60,44,.1);
+  background: var(--paper);
+}
+body.theme-navidad .topbar .brand span { color: var(--green-deep); }
+body.theme-navidad .topbar .brand .highlights-launcher {
+  background: conic-gradient(from 25deg, var(--holiday-red), var(--holiday-gold), var(--green-deep), var(--holiday-red));
+}
+body.theme-navidad .hamburger { background: #EDE9DA; }
+body.theme-navidad .hamburger span { background: var(--green-deep); }
+body.theme-navidad .hamburger:active { background: #E8D8B0; }
+body.theme-navidad .menu-overlay { background: rgba(13,39,29,.62); }
+body.theme-navidad .menu-drawer { background: var(--paper); }
+body.theme-navidad .menu-drawer-head { background: var(--green-deep); color: #FFFDF8; }
+body.theme-navidad .menu-drawer-head button { color: #FFFDF8; }
+body.theme-navidad .menu-drawer .group-label { color: var(--holiday-red); }
+body.theme-navidad .menu-drawer a { border-left-color: transparent; }
+body.theme-navidad .menu-drawer a:hover,
+body.theme-navidad .menu-drawer a:focus-visible,
+body.theme-navidad .menu-drawer a.active {
+  color: var(--green-deep);
+  background: var(--cream-2);
+  border-left-color: var(--holiday-red);
+}
+
+body.theme-navidad section.category h2,
+body.theme-navidad .carousel-section h2 { color: var(--green-deep); }
+body.theme-navidad section.category h2::before,
+body.theme-navidad .carousel-section h2::before {
+  content: "\2726";
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--holiday-red);
+  font-size: .9rem;
+}
+body.theme-navidad section.category .divider {
+  background: linear-gradient(90deg, var(--holiday-gold), rgba(217,188,120,0) 78%);
+}
+body.theme-navidad .item-name { color: var(--ink); }
+body.theme-navidad .item-desc { color: #766E5D; }
+body.theme-navidad .item-price,
+body.theme-navidad .item-price::before,
+body.theme-navidad .carousel-card-price,
+body.theme-navidad .carousel-card-price::before { color: var(--holiday-red); }
+body.theme-navidad .photo-icon { color: var(--green); }
+body.theme-navidad .item-preview:active { background: #F1E9D8; }
+body.theme-navidad .carousel-card { background: var(--paper); }
+body.theme-navidad .carousel-card-badge { background: var(--green-deep); }
+body.theme-navidad .carousel-card-badge.is-new { background: var(--holiday-red); }
+body.theme-navidad .carousel-card.active { box-shadow: 0 14px 32px rgba(18,60,44,.2); }
+body.theme-navidad .carousel-dots span.active { background: var(--holiday-red); }
+
+body.theme-navidad footer {
+  background: #102F25;
+  color: #F8F1DF;
+}
+body.theme-navidad footer .fline { background: var(--holiday-gold); }
+body.theme-navidad .footer-intro,
+body.theme-navidad .store-card,
+body.theme-navidad .store-card p { color: #F8F1DF; }
+body.theme-navidad .store-card {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(217,188,120,.24);
+}
+body.theme-navidad .store-card:hover { background: rgba(255,255,255,.1); }
+body.theme-navidad .social-links a {
+  color: #F8F1DF;
+  background: #1B4936;
+  border-color: rgba(217,188,120,.34);
+}
+body.theme-navidad .social-links a:hover { background: #24583F; }
+body.theme-navidad .product-sheet { background: var(--paper); }
+body.theme-navidad .image-loading-status { color: var(--green-deep); }
+body.theme-navidad #previewDescription,
+body.theme-navidad .preview-note { color: #6B6658; }
+body.theme-navidad .preview-dots button[aria-pressed="true"]::after { background: var(--holiday-red); }
+body.theme-navidad :where(button, a, [tabindex]):focus-visible { outline-color: var(--holiday-red); }
+
+@media (max-width: 380px) {
+  body.theme-navidad .seasonal-ribbon { font-size: .61rem; letter-spacing: 1px; }
+}
