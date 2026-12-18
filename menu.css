@@ -20,7 +20,7 @@
     background:radial-gradient(circle at 50% -10%, var(--green) 0%, var(--green-deep) 70%);
     color:var(--cream);
     text-align:center;
-    padding:12px 16px 30px;
+    padding:16px 16px 28px;
     position:relative;
     overflow:hidden;
   }
@@ -40,6 +40,42 @@
     box-shadow:0 6px 20px rgba(0,0,0,0.35);
     margin-bottom:4px;
   }
+  .hero .hero-brand{
+    display:flex;
+    width:min(88vw,460px);
+    min-height:58px;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin:0 auto 4px;
+    line-height:1;
+  }
+  .hero .hero-brand > img{
+    display:block;
+    flex:0 0 54px;
+    width:54px;
+    height:54px;
+    margin:0;
+    border:2px solid var(--orange-light);
+    border-radius:50%;
+    box-shadow:0 2px 8px rgba(42,33,24,.12);
+    object-fit:cover;
+  }
+  .hero .hero-wordmark{
+    display:block;
+    flex:0 1 350px;
+    width:min(350px,calc(88vw - 84px));
+    height:54px;
+    background-color:var(--paper);
+    -webkit-mask-image:url("isologo.png");
+    mask-image:url("isologo.png");
+    -webkit-mask-position:center;
+    mask-position:center;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-size:100% auto;
+    mask-size:100% auto;
+  }
   .hero h1{
     font-family:'Fraunces', serif;
     font-weight:700;
@@ -47,14 +83,16 @@
     letter-spacing:0.5px;
   }
   .hero p.tag{
-    font-family:'Parisienne','Segoe Script','Lucida Handwriting',cursive;
-    font-size:clamp(1.55rem,3.4vw,2rem);
-    letter-spacing:0.15px;
+    font-family:'Fraunces',serif;
+    font-size:clamp(1.15rem,2.5vw,1.4rem);
+    font-style:italic;
+    letter-spacing:.015em;
     text-transform:none;
     color:var(--orange-light);
-    margin-top:6px;
-    font-weight:400;
-    line-height:1.1;
+    margin-top:7px;
+    font-weight:500;
+    line-height:1.25;
+    text-shadow:0 1px 8px rgba(0,0,0,.14);
   }
   .hero p.hours{
     margin-top:8px;
@@ -91,6 +129,21 @@
     font-weight:700;
     font-size:1rem;
     color:var(--green-deep);
+  }
+  .topbar .brand .brand-wordmark{
+    display:block;
+    flex:0 1 auto;
+    width:clamp(90px,29vw,150px);
+    height:34px;
+    background-color:var(--green-deep);
+    -webkit-mask-image:url("isologo.png");
+    mask-image:url("isologo.png");
+    -webkit-mask-position:center;
+    mask-position:center;
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-size:100% auto;
+    mask-size:100% auto;
   }
   .hamburger{
     width:42px; height:42px;
