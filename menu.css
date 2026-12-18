@@ -795,6 +795,7 @@ body.octubre-morado .menu-overlay{background:rgba(49,23,55,.58);}
 /* Historias destacadas, compartidas por la vista estándar y Halloween. */
 .topbar .brand .highlights-launcher{
   display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;padding:3px;
+  position:relative;
   border:0;border-radius:50%;
   background:conic-gradient(from 25deg,var(--orange),var(--orange-light),var(--green-deep),var(--orange));
   cursor:pointer;box-shadow:0 2px 8px rgba(42,33,24,.14);
@@ -806,6 +807,7 @@ body.octubre-morado .menu-overlay{background:rgba(49,23,55,.58);}
   display:block;width:100%;height:100%;padding:5px;border:2px solid var(--paper);
   border-radius:50%;object-fit:contain;background:#fff;
 }
+.highlights-badge{position:absolute;top:-3px;right:-3px;display:grid;width:17px;height:17px;place-items:center;border:2px solid var(--paper);border-radius:50%;background:var(--orange);color:#fff;font-size:.58rem;line-height:1;}
 @media(max-width:380px){.topbar .brand .highlights-launcher{flex-basis:40px;width:40px;height:40px;}}
 .highlights-dialog{
   width:min(920px,calc(100vw - 32px));max-width:none;max-height:min(92dvh,900px);margin:auto;padding:0;
@@ -833,7 +835,7 @@ body.octubre-morado .menu-overlay{background:rgba(49,23,55,.58);}
 .highlight-progress span{height:3px;flex:1;border-radius:4px;background:#DDD6C8;}
 .highlight-progress span[aria-current="true"]{background:var(--orange);}
 .highlight-stage{
-  position:relative;display:grid;place-items:center;width:100%;height:min(56dvh,620px);min-height:240px;
+  position:relative;display:grid;place-items:center;width:100%;height:min(42dvh,480px);min-height:220px;
   overflow:hidden;border-radius:16px;background:var(--cream-2);touch-action:pan-y;user-select:none;
 }
 .highlight-stage img{display:block;width:100%;height:100%;object-fit:contain;}
@@ -848,6 +850,10 @@ body.octubre-morado .menu-overlay{background:rgba(49,23,55,.58);}
 .highlight-caption-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 2px 10px;}
 .highlight-caption-row p{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:600;color:var(--green-deep);}
 .highlight-caption-row span{flex:0 0 auto;font-size:.78rem;color:#6E614E;}
+.highlight-view-product{display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin:0 2px 8px;padding:0 16px;border-radius:999px;background:var(--green-deep);color:var(--paper);font-size:.82rem;font-weight:600;text-decoration:none;transition:background .18s ease,transform .18s ease;}
+.highlight-view-product:hover{background:var(--green);transform:translateY(-1px);}
+.highlight-view-product:focus-visible{outline:3px solid var(--orange);outline-offset:3px;}
+.highlight-view-product[hidden]{display:none;}
 .highlight-thumbnails{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;}
 .highlight-thumbnails button{flex:0 0 68px;width:68px;height:68px;padding:2px;border:2px solid transparent;border-radius:12px;background:transparent;cursor:pointer;}
 .highlight-thumbnails button[aria-pressed="true"]{border-color:var(--orange);}
@@ -856,7 +862,9 @@ body.octubre-morado .menu-overlay{background:rgba(49,23,55,.58);}
 @media(max-width:639px){
   .highlights-dialog{position:fixed;inset:auto 0 0;width:100%;max-height:94dvh;border-radius:24px 24px 0 0;border-bottom:0;}
   .highlights-shell{max-height:94dvh;padding:18px 16px max(18px,env(safe-area-inset-bottom));}
-  .highlight-stage{height:min(52dvh,520px);min-height:220px;border-radius:14px;}
+  .highlight-stage{height:min(40dvh,360px);min-height:200px;border-radius:14px;}
   .highlight-nav{width:38px;height:38px;}
   .highlights-albums{gap:12px;}
+  .highlight-thumbnails{display:none;}
 }
+.item.featured-product-target{background:var(--cream-2);box-shadow:inset 3px 0 var(--orange);}

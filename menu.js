@@ -32,34 +32,35 @@
   const highlightCount = document.getElementById('highlightCount');
   const highlightProgress = document.getElementById('highlightProgress');
   const highlightThumbnails = document.getElementById('highlightThumbnails');
+  const highlightViewProduct = document.getElementById('highlightViewProduct');
   const featuredAlbums = [
   {
-    title: 'Novedades',
+    title: 'Favoritos',
     cover: 'img/frappes/frappe_oreo.png',
     photos: [
-      {src: 'img/frappes/frappe_oreo.png', caption: 'Frappe Oreo · S/ 13.00'},
-      {src: 'img/frappes/frappe_caramelo.png', caption: 'Frappe caramelo · S/ 13.00'},
-      {src: 'img/frappes/frappe_moka.png', caption: 'Frappe moka · S/ 13.00'},
-      {src: 'img/postres/crema_volteada.png', caption: 'Crema volteada · S/ 10.00'},
-      {src: 'img/jugos_clasicos/maracuya.png', caption: 'Maracuyá · S/ 10.00'}
+      {src: 'img/frappes/frappe_oreo.png', caption: 'Frappe Oreo · S/ 13.00', target: 'featured-frappe-oreo'},
+      {src: 'img/frappes/frappe_caramelo.png', caption: 'Frappe caramelo · S/ 13.00', target: 'featured-frappe-caramelo'},
+      {src: 'img/frappes/frappe_moka_p.png', caption: 'Frappe moka · S/ 13.00', target: 'featured-frappe-moka'},
+      {src: 'img/postres/crema_volteada.png', caption: 'Crema volteada · S/ 10.00', target: 'featured-crema-volteada'},
+      {src: 'img/jugos_clasicos/maracuya_p.png', caption: 'Maracuyá · S/ 10.00', target: 'featured-maracuya'}
     ]
   },
   {
     title: 'Dulces y bebidas',
     cover: 'img/rollos/rollito_pecanas.png',
     photos: [
-      {src: 'img/rollos/rollito_pecanas.png', caption: 'Rollo con pecanas · S/ 10.00'},
-      {src: 'img/cafe/capuccino_chantilly.png', caption: 'Capuchino con chantilly · S/ 10.00'},
-      {src: 'img/cafe/chocolate_leche.png', caption: 'Chocolate con leche · S/ 11.00'}
+      {src: 'img/rollos/rollito_pecanas.png', caption: 'Rollo con pecanas · S/ 10.00', target: 'featured-rollo-pecanas'},
+      {src: 'img/cafe/capuccino_chantilly.png', caption: 'Capuchino con chantilly · S/ 10.00', target: 'featured-capuccino-chantilly'},
+      {src: 'img/cafe/chocolate_leche.png', caption: 'Chocolate con leche · S/ 11.00', target: 'featured-chocolate-leche'}
     ]
   },
   {
     title: 'Salados',
     cover: 'img/sandwich/sandwich_mixto.png',
     photos: [
-      {src: 'img/sandwich/sandwich_mixto.png', caption: 'Sándwich mixto · S/ 11.00'},
-      {src: 'img/hamburguesas/hamburguesa_finolis.png', caption: 'Hamburguesa Finolis · S/ 15.00'},
-      {src: 'img/empanadas/empanada_jamon_queso.png', caption: 'Empanada jamón con queso · S/ 6.00'}
+      {src: 'img/sandwich/sandwich_mixto.png', caption: 'Sándwich mixto · S/ 11.00', target: 'featured-sandwich-mixto'},
+      {src: 'img/hamburguesas/hamburguesa_finolis.png', caption: 'Hamburguesa Finolis · S/ 15.00', target: 'featured-hamburguesa-finolis'},
+      {src: 'img/empanadas/empanada_jamon_queso.png', caption: 'Empanada jamón con queso · S/ 6.00', target: 'featured-empanada-jamon-queso'}
     ]
   }
 ];
@@ -67,6 +68,7 @@
   let activeHighlightPhoto = 0;
   let highlightTouchStartX = null;
   let highlightLauncherForFocus = null;
+  let highlightNavigationTarget = null;
   const links = [...document.querySelectorAll('#catnav a')];
   const sections = [...document.querySelectorAll('section.category')];
   let savedScroll = 0;
@@ -131,10 +133,13 @@
       highlightImage.alt = photo.caption || `${album.title}, foto ${activeHighlightPhoto + 1}`;
       highlightCaption.textContent = photo.caption || album.title;
       highlightCount.textContent = `${activeHighlightPhoto + 1} / ${photos.length}`;
+      highlightViewProduct.hidden = !photo.target;
+      if (photo.target) highlightViewProduct.href = `#${photo.target}`;
     } else {
       highlightImage.removeAttribute('src');
       highlightCaption.textContent = 'Pronto agregaremos fotos destacadas.';
       highlightCount.textContent = '';
+      highlightViewProduct.hidden = true;
     }
     const previous = document.getElementById('highlightPrevious');
     const next = document.getElementById('highlightNext');
@@ -161,6 +166,13 @@
       highlightLauncher.setAttribute('aria-expanded', 'true');
       closeHighlights.focus({preventScroll: true});
     });
+    highlightViewProduct.addEventListener('click', event => {
+      const targetId = highlightViewProduct.getAttribute('href')?.slice(1);
+      if (!targetId || !document.getElementById(targetId)) return;
+      event.preventDefault();
+      highlightNavigationTarget = targetId;
+      highlightsDialog.close();
+    });
     closeHighlights.addEventListener('click', () => highlightsDialog.close());
     document.getElementById('highlightPrevious').addEventListener('click', () => stepHighlightPhoto(-1));
     document.getElementById('highlightNext').addEventListener('click', () => stepHighlightPhoto(1));
@@ -183,7 +195,19 @@
     highlightsDialog.addEventListener('close', () => {
       highlightLauncher.setAttribute('aria-expanded', 'false');
       unlockPage();
-      highlightLauncherForFocus?.focus({preventScroll: true});
+      const target = highlightNavigationTarget ? document.getElementById(highlightNavigationTarget) : null;
+      highlightNavigationTarget = null;
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({preventScroll: true});
+        target.scrollIntoView({behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center'});
+        target.classList.add('featured-product-target');
+        window.setTimeout(() => {
+          target.classList.remove('featured-product-target');
+        }, 1800);
+      } else {
+        highlightLauncherForFocus?.focus({preventScroll: true});
+      }
       highlightLauncherForFocus = null;
     });
   }

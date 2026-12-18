@@ -22,7 +22,7 @@
 
 <div class="topbar">
   <div class="brand">
-    <button class="highlights-launcher" id="openHighlights" type="button" aria-label="Abrir productos destacados de Estación Frutal" aria-haspopup="dialog" aria-controls="highlightsDialog" aria-expanded="false" title="Productos destacados"><img src="logo.jpeg" alt=""></button>
+    <button class="highlights-launcher" id="openHighlights" type="button" aria-label="Abrir productos destacados de Estación Frutal" aria-haspopup="dialog" aria-controls="highlightsDialog" aria-expanded="false" title="Productos destacados"><img src="logo.jpeg" alt=""><span class="highlights-badge" aria-hidden="true">★</span></button>
     <span class="brand-wordmark" role="img" aria-label="Estación Frutal"></span>
   </div>
   <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de categorías" aria-expanded="false" aria-controls="menuDrawer">
@@ -202,7 +202,7 @@
     <div class="item-info"><div class="item-name">Naranja</div></div>
     <div class="item-price">10.00</div>
   </div>
-  <div class="item item-preview" data-images="img/jugos_clasicos/maracuya_p.png"
+  <div class="item item-preview" id="featured-maracuya" data-images="img/jugos_clasicos/maracuya_p.png"
     data-image-descriptions="Para llevar">
     <div class="item-info"><div class="item-name">Maracuyá</div></div>
     <div class="item-price">10.00</div>
@@ -281,17 +281,17 @@
 <section class="category" id="frappes">
   <h2>Frappes</h2>
   <div class="divider"></div>
-  <div class="item item-preview" data-images="img/frappes/frappe_oreo.png,img/frappes/frappe_oreo_p.png"
+  <div class="item item-preview" id="featured-frappe-oreo" data-images="img/frappes/frappe_oreo.png,img/frappes/frappe_oreo_p.png"
     data-image-descriptions="Para consumo en local|Para llevar">
     <div class="item-info"><div class="item-name">Frappe Oreo</div></div>
     <div class="item-price">13.00</div>
   </div>
-  <div class="item item-preview" data-images="img/frappes/frappe_caramelo.png,img/frappes/frappe_caramelo_p.png"
+  <div class="item item-preview" id="featured-frappe-caramelo" data-images="img/frappes/frappe_caramelo.png,img/frappes/frappe_caramelo_p.png"
     data-image-descriptions="Para consumo en local|Para llevar">
     <div class="item-info"><div class="item-name">Frappe caramelo</div></div>
     <div class="item-price">13.00</div>
   </div>
-  <div class="item item-preview" data-images="img/frappes/frappe_moka_p.png"
+  <div class="item item-preview" id="featured-frappe-moka" data-images="img/frappes/frappe_moka_p.png"
     data-image-descriptions="Para llevar">
     <div class="item-info"><div class="item-name">Frappe moka</div></div>
     <div class="item-price">13.00</div>
@@ -425,7 +425,7 @@
     <div class="item-info"><div class="item-name">Café clásico</div></div>
     <div class="item-price">8.00</div>
   </div>
-  <div class="item item-preview" data-images="img/cafe/capuccino_chantilly.png">
+  <div class="item item-preview" id="featured-capuccino-chantilly" data-images="img/cafe/capuccino_chantilly.png">
     <div class="item-info"><div class="item-name">Capuchino con chantilly</div></div>
     <div class="item-price">10.00</div>
   </div>
@@ -461,7 +461,7 @@
     <div class="item-info"><div class="item-name">Expreso</div></div>
     <div class="item-price">5.00</div>
   </div>
-  <div class="item item-preview" data-images="img/cafe/chocolate_leche.png">
+  <div class="item item-preview" id="featured-chocolate-leche" data-images="img/cafe/chocolate_leche.png">
     <div class="item-info"><div class="item-name">Chocolate con leche</div></div>
     <div class="item-price">11.00</div>
   </div>
@@ -576,7 +576,7 @@
     <div class="item-info"><div class="item-name">Sándwich clásico</div><div class="item-desc">Pollo, jamón, queso</div></div>
     <div class="item-price">12.00</div>
   </div>
-  <div class="item item-preview" data-images="img/sandwich/sandwich_mixto.png">
+  <div class="item item-preview" id="featured-sandwich-mixto" data-images="img/sandwich/sandwich_mixto.png">
     <div class="item-info"><div class="item-name">Sándwich mixto</div><div class="item-desc">Pollo, lechuga, huevo</div></div>
     <div class="item-price">11.00</div>
   </div>
@@ -618,7 +618,7 @@
     <div class="item-desc">Pollo deshilachado, lechuga, papitas al hilo</div></div>
     <div class="item-price">9.00</div>
   </div>
-  <div class="item item-preview" data-images="img/hamburguesas/hamburguesa_finolis.png">
+  <div class="item item-preview" id="featured-hamburguesa-finolis" data-images="img/hamburguesas/hamburguesa_finolis.png">
     <div class="item-info"><div class="item-name">Hamburguesa Finolis</div>
     <div class="item-desc">Carne, huevo, doble queso, tocino, tomate, lechuga, papitas al hilo</div></div>
     <div class="item-price">15.00</div>
@@ -636,7 +636,7 @@
     <div class="item-info"><div class="item-name">Empanada de carne</div></div>
     <div class="item-price">6.00</div>
   </div>
-  <div class="item item-preview" data-images="img/empanadas/empanada_jamon_queso.png">
+  <div class="item item-preview" id="featured-empanada-jamon-queso" data-images="img/empanadas/empanada_jamon_queso.png">
     <div class="item-info"><div class="item-name">Empanada jamón con queso</div></div>
     <div class="item-price">6.00</div>
   </div>
@@ -692,7 +692,7 @@
     <div class="item-info"><div class="item-name">Cheesecake de arándano</div></div>
     <div class="item-price">10.00</div>
   </div>
-  <div class="item item-preview" data-images="img/postres/crema_volteada.png">
+  <div class="item item-preview" id="featured-crema-volteada" data-images="img/postres/crema_volteada.png">
     <div class="item-info"><div class="item-name">Crema volteada</div></div>
     <div class="item-price">10.00</div>
   </div>
@@ -734,7 +734,7 @@
     <div class="item-info"><div class="item-name">Rollo con maracuyá</div></div>
     <div class="item-price">10.00</div>
   </div>
-  <div class="item item-preview" data-images="img/rollos/rollito_pecanas.png">
+  <div class="item item-preview" id="featured-rollo-pecanas" data-images="img/rollos/rollito_pecanas.png">
     <div class="item-info"><div class="item-name">Rollo con pecanas</div></div>
     <div class="item-price">10.00</div>
   </div>
@@ -792,6 +792,7 @@
         <p id="highlightCaption"></p>
         <span id="highlightCount" aria-live="polite"></span>
       </div>
+      <a class="highlight-view-product" id="highlightViewProduct" href="#" hidden>Ver en la carta</a>
       <div class="highlight-thumbnails" id="highlightThumbnails" role="group" aria-label="Elegir foto destacada"></div>
     </section>
     <p class="highlight-help">Desliza las fotos o usa las flechas para recorrerlas.</p>
